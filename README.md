@@ -25,15 +25,19 @@ no-exclusion documentation mandate — no repository is skipped simply because o
 name. The parent project registers this repository as a submodule named
 `Submodule_01_Do_not_use_15Jun`, pointing at
 `https://github.com/lakshya-blitzy/Submodule_01_Do_not_use_15Jun.git`
-(Source: `.gitmodules`:L1-L3 — the parent repository's root `.gitmodules`, one level
+(Source: .gitmodules:L1-L3 — the parent repository's root `.gitmodules`, one level
 above this repository).
 
 This repository is itself the **middle node of a three-level submodule chain**: it
 contains its own nested Git submodule, `Submodule_02_Do_not_use_15Jun`, a small
 Node.js / Express sample application intended for deployment to Heroku
-(Source: `Submodule_01_Do_not_use_15Jun/.gitmodules`:L1-L3 — submodule name
+(Source: Submodule_01_Do_not_use_15Jun/.gitmodules:L1-L3 — submodule name
 `Submodule_02_Do_not_use_15Jun`, path `Submodule_02_Do_not_use_15Jun`, url
-`https://github.com/lakshya-blitzy/Submodule_02_Do_not_use_15Jun.git`).
+`https://github.com/lakshya-blitzy/Submodule_02_Do_not_use_15Jun.git`). Its Node.js/Express
+technology and Heroku deployment target are declared in the nested app itself — the supported
+Node engines and the Express dependency in its manifest, and the web dyno command in its
+`Procfile`. Source: Submodule_01_Do_not_use_15Jun/Submodule_02_Do_not_use_15Jun/package.json:L5-L7, L13-L15;
+Submodule_01_Do_not_use_15Jun/Submodule_02_Do_not_use_15Jun/Procfile:L1.
 
 > **Working with the submodule tree.** After a fresh checkout the nested submodule may
 > appear un-initialized. To obtain all nested content, run
@@ -61,12 +65,12 @@ one level below the parent:
 
 - **Up — Parent Python Koans project:** [`../README.rst`](../README.rst) — the
   top-level learner project that registers this repository as a submodule
-  (Source: `.gitmodules`:L1-L3).
+  (Source: .gitmodules:L1-L3).
 - **Down — Nested Submodule_02 (Node.js/Express app):**
   [`Submodule_02_Do_not_use_15Jun/README.md`](Submodule_02_Do_not_use_15Jun/README.md)
   — the nested Heroku sample app; materialize it first with
   `git submodule update --init --recursive`
-  (Source: `Submodule_01_Do_not_use_15Jun/.gitmodules`:L1-L3).
+  (Source: Submodule_01_Do_not_use_15Jun/.gitmodules:L1-L3).
 
 ## Folder structure
 
