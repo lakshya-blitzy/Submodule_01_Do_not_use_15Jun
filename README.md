@@ -15,9 +15,10 @@ the following resources are a great place to start:
 [help]: https://help.github.com/articles/ignoring-files
 [chapter]: https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring
 [progit]: https://git-scm.com/book
-
+## Project Context & Submodules
+## Project Context & Submodules
 ## Folder structure
-
+## Project Context & Submodules
 We support a collection of templates, organized in this way:
 
 - The root folder contains templates in common use, to help people get started
