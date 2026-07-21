@@ -47,13 +47,13 @@ There are three common ways to use these templates:
 2. **Copy a root template into an existing project.** Grab one of the root-level
    language/technology templates — for example `Node.gitignore`,
    `Python.gitignore`, or `Java.gitignore` — and save it as your project's
-   `.gitignore` (Source: Submodule_01_Do_not_use_15Jun/README.md:23-26). See the
+   `.gitignore` (Source: Submodule_01_Do_not_use_15Jun/README.md:78-81). See the
    example below.
 3. **Merge in `Global` and `community` templates.** Templates under
    [`Global`](./Global) are meant to be merged into your global ignore config (or
    your project template), while templates under [`community`](./community) are
    added to a project's `.gitignore` when you adopt that specific framework or
-   tool (Source: Submodule_01_Do_not_use_15Jun/README.md:27-35).
+   tool (Source: Submodule_01_Do_not_use_15Jun/README.md:82-90).
 
 For example, to use the root `Node.gitignore` template in your own project:
 
@@ -68,7 +68,7 @@ cp path/to/gitignore/Node.gitignore .gitignore
 > **Note:** because this repository contains only `.gitignore` data files (no
 > functions, classes, or scripts), there is no source code to annotate with
 > inline documentation here. The inline / code-level documentation for this
-> project's *runnable* code lives in the nested Node.js application — see the
+> project's _runnable_ code lives in the nested Node.js application — see the
 > [Repository Map](#repository-map).
 
 ## Folder structure
@@ -105,12 +105,12 @@ prose above — see [Folder structure](#folder-structure) for the full descripti
 ```
 
 - **Root** — common, evergreen language and technology templates
-  (Source: Submodule_01_Do_not_use_15Jun/README.md:23-26).
+  (Source: Submodule_01_Do_not_use_15Jun/README.md:78-81).
 - **[`Global`](./Global)** — globally useful templates for editors, tools, and
   operating systems (Source: Submodule_01_Do_not_use_15Jun/Global/README.md:1-4).
 - **[`community`](./community)** — specialized templates adopted per project when
   you use the matching framework or tool
-  (Source: Submodule_01_Do_not_use_15Jun/README.md:32-35).
+  (Source: Submodule_01_Do_not_use_15Jun/README.md:87-90).
 
 ## Repository Map
 
@@ -120,7 +120,7 @@ first-class part of the project:
 
 - **Parent — Python Koans.** This `.gitignore` templates collection is embedded
   as a Git submodule of the parent **Python Koans** repository, a command-line
-  educational tool that links *down* into this README
+  educational tool that links _down_ into this README
   (Source: .gitmodules:1-3).
 - **This repository — `.gitignore` templates.** The static collection of
   templates you are reading now.
@@ -129,7 +129,7 @@ first-class part of the project:
   `Submodule_02_Do_not_use_15Jun` — a Node.js/Express "nodejs-getting-started"
   application (Source: Submodule_01_Do_not_use_15Jun/.gitmodules:1-3).
 
-Continue *down* the chain to the nested application's documentation:
+Continue _down_ the chain to the nested application's documentation:
 **[Nested Node.js app — `Submodule_02_Do_not_use_15Jun`](./Submodule_02_Do_not_use_15Jun/README.md)**.
 
 > **All submodules are in scope.** Despite the `Do_not_use` naming of the
