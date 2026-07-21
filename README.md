@@ -16,6 +16,61 @@ the following resources are a great place to start:
 [chapter]: https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring
 [progit]: https://git-scm.com/book
 
+## Table of Contents
+
+- [Setup / Usage](#setup--usage)
+- [Folder structure](#folder-structure)
+  - [Repository layout](#repository-layout)
+- [Repository Map](#repository-map)
+- [API Reference](#api-reference)
+- [Deployment](#deployment)
+- [What makes a good template?](#what-makes-a-good-template)
+- [Contributing guidelines](#contributing-guidelines)
+- [Versioned templates](#versioned-templates)
+- [Specialized templates](#specialized-templates)
+- [Contributing workflow](#contributing-workflow)
+- [License](#license)
+
+## Setup / Usage
+
+This repository is a **static collection** of [`.gitignore`][man] templates —
+there is **no build step, no runtime, and no installation**. You consume it by
+**copying** the template you need into your own project; there is nothing here to
+run or compile (Source: Submodule_01_Do_not_use_15Jun/README.md:1-5).
+
+There are three common ways to use these templates:
+
+1. **Let GitHub.com pick one for you.** When you create a new repository, GitHub
+   offers a `.gitignore` template chooser that is populated from this collection;
+   selecting a language or platform drops the matching template into your new
+   repository automatically (Source: Submodule_01_Do_not_use_15Jun/README.md:3-5).
+2. **Copy a root template into an existing project.** Grab one of the root-level
+   language/technology templates — for example `Node.gitignore`,
+   `Python.gitignore`, or `Java.gitignore` — and save it as your project's
+   `.gitignore` (Source: Submodule_01_Do_not_use_15Jun/README.md:23-26). See the
+   example below.
+3. **Merge in `Global` and `community` templates.** Templates under
+   [`Global`](./Global) are meant to be merged into your global ignore config (or
+   your project template), while templates under [`community`](./community) are
+   added to a project's `.gitignore` when you adopt that specific framework or
+   tool (Source: Submodule_01_Do_not_use_15Jun/README.md:27-35).
+
+For example, to use the root `Node.gitignore` template in your own project:
+
+```sh
+# From your project root, download the relevant template as your .gitignore
+curl -o .gitignore https://raw.githubusercontent.com/github/gitignore/main/Node.gitignore
+
+# …or, if you already have this repository checked out locally, just copy it:
+cp path/to/gitignore/Node.gitignore .gitignore
+```
+
+> **Note:** because this repository contains only `.gitignore` data files (no
+> functions, classes, or scripts), there is no source code to annotate with
+> inline documentation here. The inline / code-level documentation for this
+> project's *runnable* code lives in the nested Node.js application — see the
+> [Repository Map](#repository-map).
+
 ## Folder structure
 
 We support a collection of templates, organized in this way:
@@ -33,6 +88,81 @@ We support a collection of templates, organized in this way:
   languages, tools, and projects that don't currently belong in the mainstream
   templates. These should be added to your project-specific templates when you
   decide to adopt the framework or tool.
+
+### Repository layout
+
+At a glance, the collection is organized into three tiers (this complements the
+prose above — see [Folder structure](#folder-structure) for the full description):
+
+```text
+.                      # repository root — common, "evergreen" templates
+├── Node.gitignore     #   e.g. language / technology templates in common use
+├── Python.gitignore
+├── Java.gitignore
+├── …                  #   (many more root-level templates)
+├── Global/            # editor / OS / tool templates (merge into your global config)
+└── community/         # specialized / less-common framework & tool templates
+```
+
+- **Root** — common, evergreen language and technology templates
+  (Source: Submodule_01_Do_not_use_15Jun/README.md:23-26).
+- **[`Global`](./Global)** — globally useful templates for editors, tools, and
+  operating systems (Source: Submodule_01_Do_not_use_15Jun/Global/README.md:1-4).
+- **[`community`](./community)** — specialized templates adopted per project when
+  you use the matching framework or tool
+  (Source: Submodule_01_Do_not_use_15Jun/README.md:32-35).
+
+## Repository Map
+
+This repository does not stand alone — it is one link in a three-level chain of
+nested Git submodules, and **every** repository in that chain is treated as a
+first-class part of the project:
+
+- **Parent — Python Koans.** This `.gitignore` templates collection is embedded
+  as a Git submodule of the parent **Python Koans** repository, a command-line
+  educational tool that links *down* into this README
+  (Source: .gitmodules:1-3).
+- **This repository — `.gitignore` templates.** The static collection of
+  templates you are reading now.
+- **Nested child — Node.js/Express app.** This repository in turn **declares its
+  own nested submodule**, `Submodule_02_Do_not_use_15Jun`, mounted at the path
+  `Submodule_02_Do_not_use_15Jun` — a Node.js/Express "nodejs-getting-started"
+  application (Source: Submodule_01_Do_not_use_15Jun/.gitmodules:1-3).
+
+Continue *down* the chain to the nested application's documentation:
+**[Nested Node.js app — `Submodule_02_Do_not_use_15Jun`](./Submodule_02_Do_not_use_15Jun/README.md)**.
+
+> **All submodules are in scope.** Despite the `Do_not_use` naming of the
+> submodule directories, every submodule — this collection and the nested
+> Node.js app alike — is documented and maintained as a first-class part of the
+> project; the directory names exclude nothing.
+
+```mermaid
+graph TD
+    P["Parent repo: Python Koans<br/>(command-line educational tool)"]
+    S1["This repo:<br/>.gitignore templates collection"]
+    S2["Nested: Submodule_02_Do_not_use_15Jun<br/>Node.js / Express app"]
+    P -->|".gitmodules"| S1
+    S1 -->|".gitmodules (nested)"| S2
+    P -.->|"README link"| S1
+    S1 -.->|"README link"| S2
+```
+
+## API Reference
+
+_Not applicable._ This repository is a **static collection of `.gitignore`
+templates** — it exposes no runtime, no HTTP endpoints, and no functions or
+classes to document (Source: Submodule_01_Do_not_use_15Jun/README.md:1-5). For a
+concrete API surface, see the API Reference of the nested Node.js/Express app in
+[`Submodule_02_Do_not_use_15Jun`](./Submodule_02_Do_not_use_15Jun/README.md).
+
+## Deployment
+
+_Not applicable._ There is nothing to build or deploy here — templates are
+consumed by copying them into your own project (see [Setup / Usage](#setup--usage))
+(Source: Submodule_01_Do_not_use_15Jun/README.md:1-5). For a real deployment
+walkthrough (Heroku Cedar/Fir), see the nested Node.js app's guide in
+[`Submodule_02_Do_not_use_15Jun`](./Submodule_02_Do_not_use_15Jun/README.md).
 
 ## What makes a good template?
 
