@@ -47,13 +47,13 @@ There are three common ways to use these templates:
 2. **Copy a root template into an existing project.** Grab one of the root-level
    language/technology templates — for example `Node.gitignore`,
    `Python.gitignore`, or `Java.gitignore` — and save it as your project's
-   `.gitignore` (Source: Submodule_01_Do_not_use_15Jun/README.md:92-95). See the
+   `.gitignore` (Source: Submodule_01_Do_not_use_15Jun/README.md:100-103). See the
    example below.
 3. **Merge in `Global` and `community` templates.** Templates under
    [`Global`](./Global) are meant to be merged into your global ignore config (or
    your project template), while templates under [`community`](./community) are
    added to a project's `.gitignore` when you adopt that specific framework or
-   tool (Source: Submodule_01_Do_not_use_15Jun/README.md:96-104).
+   tool (Source: Submodule_01_Do_not_use_15Jun/README.md:104-112).
 
 For example, to use the root `Node.gitignore` template in your own project:
 
@@ -67,12 +67,20 @@ curl --fail --location --output Node.gitignore \
 # …or, if this repository is checked out locally, copy it to a distinct name:
 cp path/to/gitignore/Node.gitignore ./Node.gitignore
 
-# If your project has NO .gitignore yet, adopt the download as-is:
-mv Node.gitignore .gitignore
+# Adopt the download as-is ONLY if you have no .gitignore yet. The guard ensures
+# an existing .gitignore is never overwritten:
+if [ ! -e .gitignore ]; then
+  mv Node.gitignore .gitignore
+else
+  echo ".gitignore already exists — review and merge selectively (see below)."
+fi
 
-# If you ALREADY have a .gitignore, review the template and append only the
-# entries you need instead of overwriting your file, then deduplicate by hand:
-cat Node.gitignore >> .gitignore
+# If you ALREADY have a .gitignore, do NOT append the whole template. Review the
+# differences, then merge in only the entries you need — for example edit the
+# download down to the wanted lines before appending that reviewed subset:
+diff -u .gitignore Node.gitignore
+$EDITOR Node.gitignore              # delete everything you do NOT want to add
+cat Node.gitignore >> .gitignore    # append the reviewed subset, then dedupe by hand
 ```
 
 > **Warning:** never write a downloaded template directly onto an existing
@@ -119,12 +127,12 @@ prose above — see [Folder structure](#folder-structure) for the full descripti
 ```
 
 - **Root** — common, evergreen language and technology templates
-  (Source: Submodule_01_Do_not_use_15Jun/README.md:92-95).
+  (Source: Submodule_01_Do_not_use_15Jun/README.md:100-103).
 - **[`Global`](./Global)** — globally useful templates for editors, tools, and
   operating systems (Source: Submodule_01_Do_not_use_15Jun/Global/README.md:1-4).
 - **[`community`](./community)** — specialized templates adopted per project when
   you use the matching framework or tool
-  (Source: Submodule_01_Do_not_use_15Jun/README.md:101-104).
+  (Source: Submodule_01_Do_not_use_15Jun/README.md:109-112).
 
 ## Repository Map
 
@@ -136,8 +144,8 @@ first-class part of the project:
   as a Git submodule of the parent repository (Source: .gitmodules:1-3); that
   parent repository is **Python Koans**, a command-line tool for learning the
   Python language (Source: README.rst:1-3). A top-down README cross-link from
-  the parent into this collection is planned but is **not present yet** in the
-  parent's `README.rst`.
+  the parent into this collection **is present** in the parent's `README.rst`,
+  in its "Repository Map / Submodules" section (Source: README.rst:458-462).
 - **This repository — `.gitignore` templates.** The static collection of
   templates you are reading now.
 - **Nested child — Node.js/Express app.** This repository in turn **declares its
@@ -162,7 +170,7 @@ graph TD
     S2["Nested: Submodule_02_Do_not_use_15Jun<br/>Node.js / Express app"]
     P -->|".gitmodules"| S1
     S1 -->|".gitmodules (nested)"| S2
-    P -.->|"README link (planned)"| S1
+    P -.->|"README link"| S1
     S1 -.->|"README link"| S2
 ```
 
@@ -171,8 +179,9 @@ graph TD
 > (Source: Submodule_01_Do_not_use_15Jun/.gitmodules:1-3). Dashed arrows are
 > README cross-links: this repo → the nested app **is present** (see the linked
 > "Nested Node.js app" entry in the [Repository Map](#repository-map) above),
-> whereas the parent → this repo link is **planned but not yet present** in the
-> parent's `README.rst` (Source: README.rst:1-3).
+> and the parent → this repo link **is also present** in the parent's
+> `README.rst` (Source: README.rst:458-462), shown as the matching dashed
+> "README link" edge in the parent's own D-1 diagram (Source: README.rst:477).
 
 ## API Reference
 
