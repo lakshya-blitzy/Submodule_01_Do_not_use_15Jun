@@ -16,6 +16,62 @@ the following resources are a great place to start:
 [chapter]: https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository#_ignoring
 [progit]: https://git-scm.com/book
 
+## Project Context & Submodules
+
+Although this repository is named `Submodule_01_Do_not_use_15Jun`, it is treated as a
+first-class part of the wider project for documentation purposes. It is a **child Git
+submodule of the parent Python Koans project**, and — in keeping with the project's
+no-exclusion documentation mandate — no repository is skipped simply because of its
+name. The parent project registers this repository as a submodule named
+`Submodule_01_Do_not_use_15Jun`, pointing at
+`https://github.com/lakshya-blitzy/Submodule_01_Do_not_use_15Jun.git`
+(Source: .gitmodules:L1-L3 — the parent repository's root `.gitmodules`, one level
+above this repository).
+
+This repository is itself the **middle node of a three-level submodule chain**: it
+contains its own nested Git submodule, `Submodule_02_Do_not_use_15Jun`, a small
+Node.js / Express sample application intended for deployment to Heroku
+(Source: Submodule_01_Do_not_use_15Jun/.gitmodules:L1-L3 — submodule name
+`Submodule_02_Do_not_use_15Jun`, path `Submodule_02_Do_not_use_15Jun`, url
+`https://github.com/lakshya-blitzy/Submodule_02_Do_not_use_15Jun.git`). Its Node.js/Express
+technology and Heroku deployment target are declared in the nested app itself — the supported
+Node engines and the Express dependency in its manifest, and the web dyno command in its
+`Procfile`. Source: Submodule_01_Do_not_use_15Jun/Submodule_02_Do_not_use_15Jun/package.json:L5-L7, L13-L15;
+Submodule_01_Do_not_use_15Jun/Submodule_02_Do_not_use_15Jun/Procfile:L1.
+
+> **Working with the submodule tree.** After a fresh checkout the nested submodule may
+> appear un-initialized. To obtain all nested content, run
+> `git submodule update --init --recursive` from the superproject root. When you change
+> files that belong to a submodule, commit those changes inside that submodule's own
+> repository history and then record the updated submodule pointer in the parent,
+> because each submodule tracks its history independently.
+
+### Submodule topology
+
+```mermaid
+graph TD
+    P["Parent: Python Koans<br/>(README.rst)"]
+    S1["Submodule_01_Do_not_use_15Jun<br/>.gitignore templates (this repo)"]
+    S2["Submodule_02_Do_not_use_15Jun<br/>Node.js / Express Heroku app"]
+    P -->|.gitmodules| S1
+    S1 -->|.gitmodules| S2
+```
+
+### Repository map
+
+Use these links to navigate the three-level submodule tree from here. The relative
+paths resolve within the combined superproject checkout, where this repository sits
+one level below the parent:
+
+- **Up — Parent Python Koans project:** [`../README.rst`](../README.rst) — the
+  top-level learner project that registers this repository as a submodule
+  (Source: .gitmodules:L1-L3).
+- **Down — Nested Submodule_02 (Node.js/Express app):**
+  [`Submodule_02_Do_not_use_15Jun/README.md`](Submodule_02_Do_not_use_15Jun/README.md)
+  — the nested Heroku sample app; materialize it first with
+  `git submodule update --init --recursive`
+  (Source: Submodule_01_Do_not_use_15Jun/.gitmodules:L1-L3).
+
 ## Folder structure
 
 We support a collection of templates, organized in this way:
