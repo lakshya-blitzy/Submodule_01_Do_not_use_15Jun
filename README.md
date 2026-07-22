@@ -181,7 +181,7 @@ graph TD
 > "Nested Node.js app" entry in the [Repository Map](#repository-map) above),
 > and the parent → this repo link **is also present** in the parent's
 > `README.rst` (Source: README.rst:458-462), shown as the matching dashed
-> "README link" edge in the parent's own D-1 diagram (Source: README.rst:477).
+> "README link" edge in the parent's own D-1 diagram (Source: README.rst:478-487).
 
 ## API Reference
 
